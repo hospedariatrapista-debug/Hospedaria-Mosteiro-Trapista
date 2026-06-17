@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospedaria do Mosteiro Trapista</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F6F3EE;
+    --surface: #FFFFFF;
+    --text: #2E2620;
+    --text2: #7A6E67;
+    --accent: #7B4A35;
+    --accent-light: #C9B99A;
+    --border: rgba(61,53,48,0.12);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+    font-weight: 300;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .header-contact {
+    font-size: 12px;
+    color: var(--text2);
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 24px 64px;
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 6vw, 52px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--accent-light);
+    margin: 0 auto 24px;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: var(--text2);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* SECTIONS */
+  .section {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+
+  .section h2 {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .section p {
+    font-size: 15px;
+    color: var(--text2);
+    margin-bottom: 14px;
+    line-height: 1.8;
+  }
+
+  .section p:last-child { margin-bottom: 0; }
+
+  .destaque {
+    background: var(--surface);
+    border-left: 2px solid var(--accent-light);
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-family: var(--serif);
+    font-size: 17px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* HORÁRIOS */
+  .horarios {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+
+  .horarios tr {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .horarios tr:last-child { border-bottom: none; }
+
+  .horarios td {
+    padding: 10px 0;
+    color: var(--text2);
+  }
+
+  .horarios td:first-child {
+    color: var(--text);
+    font-weight: 400;
+    width: 50%;
+  }
+
+  /* BLOCOS DE INFO */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .info-card h3 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .info-card p {
+    font-size: 13px;
+    color: var(--text2);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* POLÍTICA */
+  .politica-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-top: 16px;
+  }
+
+  .politica-box p {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 10px;
+    line-height: 1.7;
+  }
+
+  /* FAQ */
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    cursor: pointer;
+  }
+
+  .faq-pergunta {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .faq-seta {
+    color: var(--accent-light);
+    font-size: 18px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .faq-resposta {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.2s;
+  }
+
+  .faq-item.aberto .faq-resposta {
+    max-height: 300px;
+    padding-top: 10px;
+  }
+
+  .faq-item.aberto .faq-seta {
+    transform: rotate(45deg);
+  }
+
+  /* CONFIRMAÇÃO E BOTÃO */
+  .confirmacao-section {
+    background: var(--surface);
+    border-top: 2px solid var(--accent-light);
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .confirmacao-inner {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .confirmacao-inner h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .checkbox-area {
+    background: #F8F4EF;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+    margin-bottom: 24px;
+    cursor: pointer;
+  }
+
+  .checkbox-area input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .checkbox-area label {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+    cursor: pointer;
+  }
+
+  .btn-acao {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    transition: background 0.15s, opacity 0.15s;
+    pointer-events: none;
+    opacity: 0.4;
+  }
+
+  .btn-acao.ativo {
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  .btn-acao:hover.ativo,
+  .btn-acao.ativo:hover {
+    background: #6A3D2C;
+  }
+
+  /* CONTATO */
+  .contato {
+    text-align: center;
+    padding: 32px 24px 48px;
+    max-width: 640px;
+    margin: 0 auto;
+    border-top: 1px solid var(--border);
+  }
+
+  .contato p {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 6px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 20px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text2);
+  }
+
+  /* MOBILE */
+  @media (max-width: 480px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .hero { padding: 48px 20px 40px; }
+    .section { padding: 36px 20px; }
+    header { flex-direction: column; gap: 4px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Hospedaria do Mosteiro Trapista</div>
+  <div class="header-contact">+55 41 98876-0112</div>
+</header>
+
+<div class="hero">
+  <p class="hero-eyebrow">Mosteiro Trapista</p>
+  <h1>Um lugar de<br><em>silêncio e oração</em></h1>
+  <div class="divider"></div>
+  <p>Antes de solicitar sua hospedagem, convidamos você a conhecer a proposta de nossa comunidade. Esta leitura é o primeiro passo do seu retiro.</p>
+</div>
+
+<div class="section">
+  <p class="section-label">O que é a hospedaria</p>
+  <h2>Não somos um hotel.<br>Somos uma comunidade.</h2>
+  <div class="destaque">"A Hospedaria do Mosteiro Trapista acolhe hóspedes que buscam silêncio, oração e um tempo de recolhimento interior."</div>
+  <p>Em um ambiente simples e acolhedor, os hóspedes são convidados a participar do ritmo diário da vida monástica: orações, silêncio, trabalho e descanso.</p>
+  <p>Recebemos indivíduos e pequenos grupos para estadias de até 7 dias. Não oferecemos programa fixo, conferências ou orientadores. O hóspede é livre para dedicar-se à oração pessoal e participar dos sete momentos diários do Ofício Divino com os monges.</p>
+</div>
+
+<div class="section">
+  <p class="section-label">Para quem é este retiro</p>
+  <h2>Este espaço acolhe quem busca</h2>
+  <p>Realizar um retiro espiritual. Viver alguns dias de silêncio e recolhimento. Participar da liturgia monástica. Dedicar tempo à oração e à reflexão interior.</p>
+  <p>Este espaço não é adequado para turismo recreativo, eventos familiares, encontros sociais ou atividades profissionais intensivas.</p>
+  <div class="destaque">"A hospedaria não oferece luxo. Oferece algo mais raro: quietude, presença e a oportunidade de um encontro mais profundo consigo mesmo."</div>
+</div>
+
+<div class="section">
+  <p class="section-label">Horário monástico</p>
+  <h2>O ritmo do dia</h2>
+  <p>Os hóspedes são convidados a participar dos sete momentos diários de oração.</p>
+  <table class="horarios">
+    <tr><td>Vigílias</td><td>3h30</td></tr>
+    <tr><td>Laudes</td><td>6h15 (domingo: 6h30)</td></tr>
+    <tr><td>Tércia</td><td>8h20</td></tr>
+    <tr><td>Sexta</td><td>12h00</td></tr>
+    <tr><td>Noa</td><td>14h00</td></tr>
+    <tr><td>Vésperas</td><td>17h30</td></tr>
+    <tr><td>Completas</td><td>19h30 (domingo: 19h15)</td></tr>
+    <tr><td>Missa conventual</td><td>Seg–Sáb: 6h15 · Domingo: 10h</td></tr>
+  </table>
+  <p style="margin-top:16px;font-size:13px;">O mosteiro está aberto ao público diariamente das 6h às 18h. A participação nas celebrações é livre.</p>
+</div>
+
+<div class="section">
+  <p class="section-label">Informações práticas</p>
+  <h2>O que você precisa saber</h2>
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Alimentação</h3>
+      <p>O almoço é oferecido pela hospedaria. O café da manhã e o jantar são preparados pelos hóspedes na cozinha comum. Não oferecemos dietas especiais.</p>
+    </div>
+    <div class="info-card">
+      <h3>Roupas de cama</h3>
+      <p>Fornecemos roupas de cama, toalhas e mantas. A região tem invernos rigorosos. Hóspedes sensíveis ao frio devem trazer itens adicionais.</p>
+    </div>
+    <div class="info-card">
+      <h3>Estacionamento</h3>
+      <p>Disponibilizamos espaço para veículos. As vagas são descobertas, em área arborizada. Não nos responsabilizamos por danos de intempéries.</p>
+    </div>
+    <div class="info-card">
+      <h3>Silêncio</h3>
+      <p>O silêncio deve ser preservado em todo o espaço da hospedaria. Por ser um ambiente de recolhimento e oração, recebemos apenas adultos. Queremos que as crianças também possam um dia retornar, quando estiverem prontas para esta experiência. Para preservar a tranquilidade dos ambientes, não é possível receber animais de estimação.</p>
+    </div>
+  </div>
+  <div class="info-card" style="margin-top:12px;">
+    <h3>O que trazer</h3>
+    <p>Roupas simples e confortáveis · calçados para caminhadas · materiais para leitura ou oração · medicamentos pessoais · itens extras para o frio, se necessário.</p>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-label">Política de contribuição</p>
+  <h2>Como funciona a hospedagem</h2>
+  <div class="politica-box">
+    <p>Nossa hospedaria possui capacidade limitada e procura acolher com cuidado aqueles que buscam um tempo de silêncio, oração e encontro com Deus.</p>
+    <p>As hospedagens são confirmadas mediante contribuição antecipada de R$ 150,00 (correspondente a uma diária), após confirmação de disponibilidade.</p>
+    <p>Cada vaga reservada representa uma oportunidade de acolhimento. Caso surja algum impedimento para sua vinda, pedimos a gentileza de nos avisar assim que possível, para que possamos oferecer o espaço a quem aguarda.</p>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-label">Perguntas frequentes</p>
+  <h2>Dúvidas comuns</h2>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-pergunta">
+      <span>Preciso ser católico para me hospedar?</span>
+      <span class="faq-seta">+</span>
+    </div>
+    <div class="faq-resposta">A hospedaria acolhe pessoas de boa vontade que desejam um tempo de silêncio e recolhimento espiritual, independentemente de filiação religiosa formal. O importante é o respeito ao ritmo e aos valores da comunidade.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-pergunta">
+      <span>Posso vir com minha família?</span>
+      <span class="faq-seta">+</span>
+    </div>
+    <div class="faq-resposta">A hospedaria acolhe adultos individualmente ou em pequenos grupos. O ritmo do silêncio monástico e o universo infantil exigem contextos distintos, e queremos que cada hóspede possa viver plenamente esta experiência — e que as crianças também possam um dia retornar, quando estiverem prontas para este tempo.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-pergunta">
+      <span>Como funciona a alimentação?</span>
+      <span class="faq-seta">+</span>
+    </div>
+    <div class="faq-resposta">O almoço é oferecido pela hospedaria. O café da manhã e o jantar são preparados pelos próprios hóspedes na cozinha comum, em um clima de simplicidade e partilha. Não oferecemos dietas especiais — hóspedes com necessidades específicas devem trazer sua própria alimentação.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-pergunta">
+      <span>É obrigatório participar das orações?</span>
+      <span class="faq-seta">+</span>
+    </div>
+    <div class="faq-resposta">A participação nas celebrações é livre. Convidamos cada hóspede a participar com abertura e disponibilidade, pois constitui o coração da experiência monástica, mas não é obrigatória.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-pergunta">
+      <span>Posso cancelar minha hospedagem?</span>
+      <span class="faq-seta">+</span>
+    </div>
+    <div class="faq-resposta">Imprevistos acontecem e compreendemos. O que nos ajuda é saber com antecedência. Um aviso oportuno nos permite oferecer o espaço a outra pessoa que aguarda a oportunidade de realizar seu retiro.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-pergunta">
+      <span>Há acesso à internet?</span>
+      <span class="faq-seta">+</span>
+    </div>
+    <div class="faq-resposta">A hospedaria não oferece wi-fi. O retiro é uma oportunidade de desconexão do mundo digital e de maior presença interior.</div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-label">Localização</p>
+  <h2>Como chegar</h2>
+  <p>O endereço completo e as instruções de chegada são enviados após a confirmação da hospedagem.</p>
+  <p>Para dúvidas antes da solicitação, entre em contato pelo WhatsApp: <strong style="color:var(--text);font-weight:500;">+55 41 98876-0112</strong></p>
+</div>
+
+<div class="confirmacao-section">
+  <div class="confirmacao-inner">
+    <h2>Deseja solicitar sua hospedagem?</h2>
+    <div class="checkbox-area">
+      <input type="checkbox" id="confirma" onchange="ativarBotao()">
+      <label for="confirma">Li as orientações acima e compreendo que esta hospedagem é destinada ao silêncio, oração e recolhimento.</label>
+    </div>
+    <a id="btn-form" class="btn-acao" href="https://forms.gle/mhAoPRef3iywHPBU8" target="_blank">
+      Solicitar formulário
+    </a>
+  </div>
+</div>
+
+<div class="contato">
+  <p>Hospedaria do Mosteiro Trapista</p>
+  <p>WhatsApp: +55 41 98876-0112 · hospedariatrapista@gmail.com</p>
+</div>
+
+<footer>
+  Mosteiro Trapista · Hospedaria
+</footer>
+
+<script>
+function toggleFaq(el) {
+  el.classList.toggle('aberto');
+}
+
+function ativarBotao() {
+  const ck = document.getElementById('confirma');
+  const btn = document.getElementById('btn-form');
+  if (ck.checked) {
+    btn.classList.add('ativo');
+  } else {
+    btn.classList.remove('ativo');
+  }
+}
+</script>
+
+</body>
+</html>
